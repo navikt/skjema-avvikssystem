@@ -1,6 +1,6 @@
 {
   "name": "deviation-form",
-  "version": "1.17.2",
+  "version": "1.18.0",
   "private": true,
   "scripts": {
     "build": "npm run sync-version && heft test --clean --production && heft package-solution --production",
