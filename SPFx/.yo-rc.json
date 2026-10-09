@@ -3,9 +3,9 @@
     "plusBeta": false,
     "isCreatingSolution": true,
     "environment": "spo",
-    "version": "1.20.0",
+    "version": "1.23.2",
     "@microsoft/teams-js": "2.24.0",
-    "nodeVersion": "18.18.0",
+    "nodeVersion": "22.23.2",
     "sdkVersions": {
       "@microsoft/microsoft-graph-client": "3.0.2"
     },
@@ -13,6 +13,7 @@
     "libraryId": "5d51865f-5fb6-4b14-b35e-2a164758f891",
     "packageManager": "npm",
     "isDomainIsolated": false,
-    "componentType": "webpart"
+    "componentType": "webpart",
+    "useGulp": false
   }
 }

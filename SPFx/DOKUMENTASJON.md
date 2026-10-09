@@ -236,9 +236,9 @@ Sluttmål for avviksdata:
 ## Tekniske detaljer
 
 ### Teknologier
-- **SPFx**: 1.20.0
+- **SPFx**: 1.23.2 (Heft-basert byggeverktøy)
 - **React**: 16.13.1
-- **TypeScript**: 4.7.4
+- **TypeScript**: 5.8.3
 - **PnP/sp**: 3.18.0 (SharePoint REST API-wrapper)
 - **Fluent UI**: @fluentui/react-hooks
 
@@ -300,7 +300,7 @@ Validering skjer på flere nivåer:
 npm install
 
 # Start lokal server
-gulp serve
+npm start
 
 # Build for testing
 npm run build-patch  # Øker patch-versjon og bygger
@@ -313,9 +313,8 @@ npm run build-major  # Øker major-versjon og bygger
 Build-scripts (i package.json):
 1. **prebuild-patch/minor/major**: Øker versjonsnummer (`npm version`)
 2. **build-***: 
-   - `gulp bundle --ship`: Bundler kode for produksjon
-   - `gulp package-solution --ship`: Lager .sppkg-fil
-   - `start "" ".\sharepoint\solution"`: Åpner mappen med pakken
+   - `npm run build`: Synkroniserer versjon til `config/package-solution.json` (`scripts/sync-version.js`), bygger for produksjon (`heft test --production`) og lager .sppkg-fil (`heft package-solution --production`)
+   - `npm run open-solution`: Åpner mappen med pakken (`scripts/open-solution.js`)
 
 Output: `sharepoint/solution/deviation-form.sppkg`
 

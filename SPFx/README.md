@@ -16,7 +16,7 @@ En SharePoint Framework (SPFx) webdel som lar NAV-ansatte registrere og søke et
 
 ## SharePoint Framework versjon
 
-![version](https://img.shields.io/badge/version-1.20-green.svg)
+![version](https://img.shields.io/badge/version-1.23.2-green.svg)
 
 ## Forutsetninger
 
@@ -34,7 +34,7 @@ En SharePoint Framework (SPFx) webdel som lar NAV-ansatte registrere og søke et
 npm install
 
 # Start lokal utviklingsserver
-gulp serve --nobrowser
+npm start
 
 # Bygg pakke (øker patch-versjon, bygger og åpner pakke-mappen)
 npm run build-patch
