@@ -558,7 +558,11 @@
                     "maxLength": 3000,
                     "placeholder": "Beskriv avviket, mulig årsak og eventuelle konsekvenser",
                     "multiline": true,
-                    "required": "true"
+                    "required": "true",
+                    "teachingBubble": {
+                        "text": "Beskriv hva som har skjedd så konkret som mulig. Ta gjerne med når og hvor hendelsen oppstod, hva som kan ha forårsaket den, hvilke konsekvenser den har eller kunne ha fått, samt relevante dokumentreferanser eller annen informasjon som kan bidra til videre oppfølging.",
+                        "buttonText": "Skjønner"
+                    }
                 },
                 {
                     "key": "imediateMeasuresDescription",

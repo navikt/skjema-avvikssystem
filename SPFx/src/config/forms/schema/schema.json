@@ -190,6 +190,24 @@
                                 "infoText": {
                                     "type": "string"
                                 },
+                                "teachingBubble": {
+                                    "type": "object",
+                                    "additionalProperties": false,
+                                    "properties": {
+                                        "text": {
+                                            "type": "string"
+                                        },
+                                        "headline": {
+                                            "type": "string"
+                                        },
+                                        "buttonText": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "text"
+                                    ]
+                                },
                                 "disabled": {
                                     "type": "string"
                                 },
