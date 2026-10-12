@@ -102,7 +102,14 @@ export interface IDeviationFormField {
     disabledOptions?: string[];
     additionalData?: IDeviationFieldAdditionalData[];
     infoText?: string;
+    messages?: IDeviationFieldMessage[];
     optionOverrides?: IOptionOverride[];
+}
+
+export interface IDeviationFieldMessage {
+    display: string;
+    type: string;
+    content: string;
 }
 
 export interface IOptionOverride {

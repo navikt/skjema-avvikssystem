@@ -29,6 +29,7 @@ import {
     IDeviationForm,
     IDeviationFormAction,
     IDeviationFormField,
+    IDeviationFieldMessage,
     DeviationFormPageType,
     DeviationActionType,
     DeviationActionIconPosition,
@@ -181,6 +182,10 @@ const DeviationForm: React.FC<IDeviationFormProps> = ({ form, setSelectedForm, b
 
         return filteredOptions;
     }
+
+    const renderFieldMessages = (messages: IDeviationFieldMessage[]): JSX.Element[] => {
+        if (messages) return messages.map(m => (eval(m.display) && <MessageBar className={styles.fieldMessage} messageBarType={getMessageType(m.type)}><div className={styles.messageContent}>{m.content}</div></MessageBar>));
+    };
 
     const renderField = (field: IDeviationFormField): JSX.Element => {
         let options: any[];
@@ -614,14 +619,18 @@ const DeviationForm: React.FC<IDeviationFormProps> = ({ form, setSelectedForm, b
                                     {field.description &&
                                         <span className={styles.checkBoxDescription}>{field.description}</span>
                                     }
+                                    {renderFieldMessages(field.messages)}
                                 </div>
                             );
                         } else return (
-                            <Checkbox
-                                label={field.label}
-                                checked={state.values[field.key]}
-                                onChange={(_, checked) => setState({ ...state, values: { ...state.values, [field.key]: checked } })}
-                            />
+                            <div className={styles.checkboxContainer}>
+                                <Checkbox
+                                    label={field.label}
+                                    checked={state.values[field.key]}
+                                    onChange={(_, checked) => setState({ ...state, values: { ...state.values, [field.key]: checked } })}
+                                />
+                                {renderFieldMessages(field.messages)}
+                            </div>
                         );
                     }
                 default:

@@ -190,6 +190,29 @@
                                 "infoText": {
                                     "type": "string"
                                 },
+                                "messages": {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "object",
+                                        "additionalProperties": false,
+                                        "properties": {
+                                            "display": {
+                                                "type": "string"
+                                            },
+                                            "type": {
+                                                "type": "string"
+                                            },
+                                            "content": {
+                                                "type": "string"
+                                            }
+                                        },
+                                        "required": [
+                                            "display",
+                                            "type",
+                                            "content"
+                                        ]
+                                    }
+                                },
                                 "disabled": {
                                     "type": "string"
                                 },
