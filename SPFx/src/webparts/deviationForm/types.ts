@@ -103,6 +103,7 @@ export interface IDeviationFormField {
     additionalData?: IDeviationFieldAdditionalData[];
     infoText?: string;
     messages?: IDeviationFieldMessage[];
+    teachingBubble?: IFieldTeachingBubble;
     optionOverrides?: IOptionOverride[];
 }
 
@@ -110,6 +111,12 @@ export interface IDeviationFieldMessage {
     display: string;
     type: string;
     content: string;
+}
+
+export interface IFieldTeachingBubble {
+    text: string;
+    headline?: string;
+    buttonText?: string;
 }
 
 export interface IOptionOverride {
