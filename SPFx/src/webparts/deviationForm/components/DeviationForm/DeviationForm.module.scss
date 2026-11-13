@@ -24,6 +24,12 @@
         margin-top: 15px;
     }
 
+    // Info pages: same width as the input fields on the other pages
+    .infoContent {
+        @include ms-font-m;
+        max-width: 500px;
+    }
+
     .checkboxContainer {
         display: flex;
         flex-direction: column;

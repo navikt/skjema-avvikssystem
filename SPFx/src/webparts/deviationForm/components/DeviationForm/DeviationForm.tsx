@@ -128,6 +128,13 @@ const DeviationForm: React.FC<IDeviationFormProps> = ({ form, setSelectedForm, b
             return; // Skip the second useEffect on the first render
         }
         const [page] = form.pages.filter(p => p.key === state.currentPageNumber);
+        if (page.disabled && eval(page.disabled)) {
+            // Skip a disabled page in the direction of travel, so "Tilbake" doesn't bounce forward again
+            const nextPageNumber = prevPageRef.current > state.currentPageNumber ? state.currentPageNumber - 1 : state.currentPageNumber + 1;
+            prevPageRef.current = state.currentPageNumber;
+            setState({ ...state, currentPageNumber: nextPageNumber });
+            return;
+        }
         if (page.type === DeviationFormPageType.Input) {
             const valid = page.fields.every(f => {
                 const isRequiredValid = eval(f.required) ? !!state.values[f.key] : true;
@@ -726,18 +733,30 @@ const DeviationForm: React.FC<IDeviationFormProps> = ({ form, setSelectedForm, b
                     : (strings as any)[match].toLocaleLowerCase() || match.toLocaleLowerCase();
             });
         };
-        if (!format || format.length === 0) return <div role='banner' aria-label={content} dangerouslySetInnerHTML={{ __html: content }} />;
+        // The confirmation is UI-only: it lives in the form state, not in state.values, so it is never submitted
+        const renderConfirmation = (): JSX.Element => confirmation?.field &&
+            <Checkbox
+                className={styles.checkbox}
+                label={confirmation.field.label}
+                required={eval(String(confirmation.required))}
+                checked={!!state[confirmation.field.key]}
+                onChange={(_, checked) => setState({ ...state, [confirmation.field.key]: checked })}
+            />;
+        if (!format || format.length === 0) return (
+            <div className={styles.infoContent}>
+                <div role='banner' aria-label={content} dangerouslySetInnerHTML={{ __html: content }} />
+                {renderConfirmation()}
+            </div>
+        );
         try {
             const resolvedVariables = format.map(f => f.indexOf('state.') !== -1 || f.indexOf('context.') !== -1 ? (eval(f) as string) : f);
             if (resolvedVariables.indexOf(undefined) !== -1) throw new Error('Klarte ikke hente nødvendig data.');
             const formattedContent = formatString(content, ...resolvedVariables);
             return (
-                <>
+                <div className={styles.infoContent}>
                     <div role='banner' aria-label={formattedContent} dangerouslySetInnerHTML={{ __html: formattedContent }} />
-                    {confirmation?.field &&
-                        renderField(confirmation.field)
-                    }
-                </>
+                    {renderConfirmation()}
+                </div>
             );
         } catch (error: any) {
             return <MessageBar messageBarType={MessageBarType.error}>{error.message}</MessageBar>;
@@ -755,10 +774,9 @@ const DeviationForm: React.FC<IDeviationFormProps> = ({ form, setSelectedForm, b
         <div className={state.submitting && styles.spinner}>
             {form.pages.filter(page => page.key === state.currentPageNumber)
                 .map(page => {
-                    if (eval(page.disabled)) {
-                        setState({ ...state, currentPageNumber: state.currentPageNumber + 1 });
-                        return;
-                    } else return (
+                    // A disabled page is skipped in the useEffect above (in the direction of travel)
+                    if (eval(page.disabled)) return null;
+                    else return (
                         <div className={styles.page}>
                             <Dialog
                                 dialogContentProps={{ title: 'Registrer avvik', subText: getSubmitResultSubtext(state.submitResult), showCloseButton: true }}

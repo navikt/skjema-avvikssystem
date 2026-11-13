@@ -111,8 +111,12 @@ export interface IOptionOverride {
     value: any;
 }
 
+/**
+ * Confirmation on an Info page. The checkbox value is kept in the form state under `field.key`
+ * (not in `state.values`), so it is never shown in the summary or sent with the deviation.
+ */
 export interface IDeviationPageConfirmation {
-    required: boolean;
+    required: boolean | string;
     field?: IDeviationFormField;
 }
 

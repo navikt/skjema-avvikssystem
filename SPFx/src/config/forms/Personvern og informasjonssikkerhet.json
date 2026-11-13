@@ -468,6 +468,56 @@
         },
         {
             "key": 6,
+            "type": "Info",
+            "title": "Viktig informasjon om anonym innmelding",
+            "disabled": "state.values.anonymous !== true",
+            "content": "<p>Du har valgt å sende inn avviksmeldingen anonymt. Saksbehandler kan ikke kontakte deg eller be om mer informasjon i etterkant.</p><p>Det er derfor viktig at du beskriver hendelsen så utfyllende som mulig og inkluderer all relevant informasjon. Eventuelle dokumentreferanser, saksreferanser eller annen informasjon som er nødvendig for å forstå og følge opp avviket, må også oppgis i beskrivelsen.</p><p>Oppgi kun personopplysninger når det er nødvendig for å beskrive eller følge opp hendelsen. Dersom det ikke uttrykkelig bes om personopplysninger, skal slike opplysninger ikke inkluderes i avviket.</p>",
+            "confirmation": {
+                "required": "true",
+                "field": {
+                    "key": "anonymousInfoConfirmed",
+                    "type": "Checkbox",
+                    "label": "Jeg har lest og forstått informasjonen om anonym innmelding."
+                }
+            },
+            "actions": [
+                {
+                    "key": "previous",
+                    "label": "Tilbake",
+                    "type": "default",
+                    "iconProps": {
+                        "iconName": "ChevronLeft"
+                    },
+                    "invoke": {
+                        "functionName": "PreviousPage",
+                        "params": {
+                            "state_pageNumber": "currentPageNumber",
+                            "setstate": "currentPageNumber"
+                        }
+                    },
+                    "removefrombreadcrumbs": "true"
+                },
+                {
+                    "key": "next",
+                    "label": "Neste",
+                    "type": "default",
+                    "iconProps": {
+                        "iconName": "ChevronRight"
+                    },
+                    "iconPosition": "right",
+                    "disabled": "!state.anonymousInfoConfirmed",
+                    "invoke": {
+                        "functionName": "NextPage",
+                        "params": {
+                            "state_pageNumber": "currentPageNumber",
+                            "setstate": "currentPageNumber"
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "key": 7,
             "type": "Input",
             "fields": [
                 {
@@ -591,7 +641,7 @@
                             "setstate": "currentPageNumber"
                         }
                     },
-                    "removefrombreadcrumbs": "true"
+                    "removefrombreadcrumbs": "state.values.anonymous !== true"
                 },
                 {
                     "key": "next",
@@ -613,7 +663,7 @@
             ]
         },
         {
-            "key": 7,
+            "key": 8,
             "title": "Verifiser opplysningene som er registrert",
             "type": "Summary",
             "values": "state.values",

@@ -123,6 +123,9 @@
                                     "type": {
                                         "type": "string"
                                     },
+                                    "label": {
+                                        "type": "string"
+                                    },
                                     "options": {
                                         "type": "array",
                                         "items": {
