@@ -111,7 +111,14 @@
                     "type": "Checkbox",
                     "defaultValue": "false",
                     "description": "Obs! Ved anonym innmelding vil du ikke få tilsendt saksnummer og ikke ha mulighet til innsyn i avviket.",
-                    "infoText": "Ved anonym innmelding vil det ikke bli knyttet noen opplysninger om deg til avviksmeldingen. Det vil ikke være mulig for saksbehandler å etterspørre mer informasjon, og det er derfor viktig at informasjonen som fylles inn er så utfyllende som mulig. Når du velger å være anonym, må du i feltet \"Velg enhet\" velge den Nav-enheten som du vil skal motta og følge opp avviksmeldingen."
+                    "infoText": "Ved anonym innmelding vil det ikke bli knyttet noen opplysninger om deg til avviksmeldingen. Det vil ikke være mulig for saksbehandler å etterspørre mer informasjon, og det er derfor viktig at informasjonen som fylles inn er så utfyllende som mulig. Når du velger å være anonym, må du i feltet \"Velg enhet\" velge den Nav-enheten som du vil skal motta og følge opp avviksmeldingen.",
+                    "messages": [
+                        {
+                            "display": "state.values.anonymous === true",
+                            "type": "info",
+                            "content": "Ved anonym innmelding vil det ikke bli knyttet noen opplysninger om deg til avviksmeldingen. Det vil ikke være mulig for saksbehandler å etterspørre mer informasjon, og det er derfor viktig at informasjonen som fylles inn er så utfyllende som mulig. Når du velger å være anonym, må du i feltet \"Velg enhet\" velge den Nav-enheten som du vil skal motta og følge opp avviksmeldingen."
+                        }
+                    ]
                 },
                 {
                     "key": "unit",
@@ -603,7 +610,11 @@
                     "type": "Text",
                     "maxLength": 3000,
                     "multiline": true,
-                    "required": "true"
+                    "required": "true",
+                    "teachingBubble": {
+                        "text": "Beskriv hva som har skjedd så konkret som mulig. Ta gjerne med når og hvor hendelsen oppstod, hva som kan ha forårsaket den, hvilke konsekvenser den har eller kunne ha fått, samt relevante dokumentreferanser eller annen informasjon som kan bidra til videre oppfølging.",
+                        "buttonText": "Skjønner"
+                    }
                 },
                 {
                     "key": "imediateMeasuresDescription",

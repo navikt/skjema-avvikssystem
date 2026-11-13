@@ -29,6 +29,7 @@ import {
     IDeviationForm,
     IDeviationFormAction,
     IDeviationFormField,
+    IDeviationFieldMessage,
     DeviationFormPageType,
     DeviationActionType,
     DeviationActionIconPosition,
@@ -48,6 +49,7 @@ import * as customParseFormat from 'dayjs/plugin/customParseFormat';
 import useFunctionParams from './useFunctionParams';
 import SearchableDropdown from '../SearchableDropdown/SearchableDropdown';
 import ValidationPage from '../ValidationPage/ValidationPage';
+import FieldTeachingBubble from '../FieldTeachingBubble/FieldTeachingBubble';
 import { getMessageType } from '../../shared';
 
 dayjs.extend(customParseFormat.default);
@@ -79,6 +81,8 @@ const DeviationForm: React.FC<IDeviationFormProps> = ({ form, setSelectedForm, b
         agreement: null,
         otherUnitNumber: null
     });
+    const [activeTeachingBubble, setActiveTeachingBubble] = useState<string>(null);
+    const [dismissedTeachingBubbles, setDismissedTeachingBubbles] = useState<string[]>([]);
     const getFunctionParams = useFunctionParams(state, context, form, setBubbleState);
     const [fieldTypes, setFieldTypes] = useState<Map<string, string>>(new Map<string, string>());
     const prevPageRef = useRef(state.currentPageNumber);
@@ -188,6 +192,10 @@ const DeviationForm: React.FC<IDeviationFormProps> = ({ form, setSelectedForm, b
 
         return filteredOptions;
     }
+
+    const renderFieldMessages = (messages: IDeviationFieldMessage[]): JSX.Element[] => {
+        if (messages) return messages.map(m => (eval(m.display) && <MessageBar className={styles.fieldMessage} messageBarType={getMessageType(m.type)}><div className={styles.messageContent}>{m.content}</div></MessageBar>));
+    };
 
     const renderField = (field: IDeviationFormField): JSX.Element => {
         let options: any[];
@@ -493,20 +501,43 @@ const DeviationForm: React.FC<IDeviationFormProps> = ({ form, setSelectedForm, b
                         }
                     }
                 case 'Text':
-                    return (
-                        <TextField
-                            label={field.label}
-                            description={field.description}
-                            disabled={eval(field.disabled)}
-                            styles={{ description: { fontSize: '14px' } }}
-                            placeholder={field.placeholder}
-                            maxLength={field.maxLength}
-                            value={state.values[field.key]}
-                            required={eval(field.required)}
-                            onChange={(_, value) => setState({ ...state, values: { ...state.values, [field.key]: value } })}
-                            multiline={field.multiline}
-                        />
-                    );
+                    {
+                        const textFieldId = `textField-${field.key}`;
+                        const textField = (
+                            <TextField
+                                id={textFieldId}
+                                label={field.label}
+                                description={field.description}
+                                disabled={eval(field.disabled)}
+                                styles={{ description: { fontSize: '14px' } }}
+                                placeholder={field.placeholder}
+                                maxLength={field.maxLength}
+                                value={state.values[field.key]}
+                                required={eval(field.required)}
+                                onChange={(_, value) => setState({ ...state, values: { ...state.values, [field.key]: value } })}
+                                onFocus={() => {
+                                    if (field.teachingBubble && dismissedTeachingBubbles.indexOf(field.key) === -1) setActiveTeachingBubble(field.key);
+                                }}
+                                multiline={field.multiline}
+                            />
+                        );
+                        if (!field.teachingBubble) return textField;
+                        return (
+                            <>
+                                {textField}
+                                {activeTeachingBubble === field.key &&
+                                    <FieldTeachingBubble
+                                        target={`#${textFieldId}`}
+                                        bubble={field.teachingBubble}
+                                        onClose={() => {
+                                            setActiveTeachingBubble(null);
+                                            setDismissedTeachingBubbles([...dismissedTeachingBubbles, field.key]);
+                                        }}
+                                    />
+                                }
+                            </>
+                        );
+                    }
                 case 'Date':
                     return (
                         <DatePicker
@@ -621,14 +652,18 @@ const DeviationForm: React.FC<IDeviationFormProps> = ({ form, setSelectedForm, b
                                     {field.description &&
                                         <span className={styles.checkBoxDescription}>{field.description}</span>
                                     }
+                                    {renderFieldMessages(field.messages)}
                                 </div>
                             );
                         } else return (
-                            <Checkbox
-                                label={field.label}
-                                checked={state.values[field.key]}
-                                onChange={(_, checked) => setState({ ...state, values: { ...state.values, [field.key]: checked } })}
-                            />
+                            <div className={styles.checkboxContainer}>
+                                <Checkbox
+                                    label={field.label}
+                                    checked={state.values[field.key]}
+                                    onChange={(_, checked) => setState({ ...state, values: { ...state.values, [field.key]: checked } })}
+                                />
+                                {renderFieldMessages(field.messages)}
+                            </div>
                         );
                     }
                 default:

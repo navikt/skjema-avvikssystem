@@ -193,6 +193,47 @@
                                 "infoText": {
                                     "type": "string"
                                 },
+                                "messages": {
+                                    "type": "array",
+                                    "items": {
+                                        "type": "object",
+                                        "additionalProperties": false,
+                                        "properties": {
+                                            "display": {
+                                                "type": "string"
+                                            },
+                                            "type": {
+                                                "type": "string"
+                                            },
+                                            "content": {
+                                                "type": "string"
+                                            }
+                                        },
+                                        "required": [
+                                            "display",
+                                            "type",
+                                            "content"
+                                        ]
+                                    }
+                                },
+                                "teachingBubble": {
+                                    "type": "object",
+                                    "additionalProperties": false,
+                                    "properties": {
+                                        "text": {
+                                            "type": "string"
+                                        },
+                                        "headline": {
+                                            "type": "string"
+                                        },
+                                        "buttonText": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "text"
+                                    ]
+                                },
                                 "disabled": {
                                     "type": "string"
                                 },
