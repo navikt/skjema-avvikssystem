@@ -196,11 +196,6 @@
             "type": "string"
         },
         {
-            "name": "Sannsynlighet for at det skjer igjen",
-            "displayName": "Avvik_ProbabilityNewIncident__c",
-            "type": "string"
-        },
-        {
             "name": "Reaksjon mot bruker",
             "displayName": "Avvik_ReactionTowardsUser__c",
             "type": "stringmulti"
