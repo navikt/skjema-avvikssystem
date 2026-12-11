@@ -1,28 +1,33 @@
 {
   "name": "deviation-form",
-  "version": "1.17.1",
+  "version": "1.17.2",
   "private": true,
-  "main": "lib/index.js",
   "scripts": {
+    "build": "npm run sync-version && heft test --clean --production && heft package-solution --production",
+    "clean": "heft clean",
+    "start": "heft start --clean",
+    "eject-webpack": "heft eject-webpack",
+    "sync-version": "node scripts/sync-version.js",
+    "open-solution": "node scripts/open-solution.js",
     "prebuild-patch": "npm version patch",
-    "build-patch": "gulp bundle --ship && gulp package-solution --ship && start \"\" \".\\sharepoint\\solution\"",
+    "build-patch": "npm run build && npm run open-solution",
     "prebuild-minor": "npm version minor",
-    "build-minor": "gulp bundle --ship && gulp package-solution --ship && start \"\" \".\\sharepoint\\solution\"",
+    "build-minor": "npm run build && npm run open-solution",
     "prebuild-major": "npm version major",
-    "build-major": "gulp bundle --ship && gulp package-solution --ship && start \"\" \".\\sharepoint\\solution\"",
-    "rebuild": "gulp clean && gulp bundle --ship && gulp package-solution --ship && start \"\" \".\\sharepoint\\solution\""
+    "build-major": "npm run build && npm run open-solution",
+    "rebuild": "npm run clean && npm run build && npm run open-solution"
   },
   "engines": {
-    "node": ">=16.13.0 <17.0.0 || >=18.17.1 <19.0.0"
+    "node": ">=22.14.0 < 23.0.0"
   },
   "dependencies": {
     "@fluentui/react-hooks": "^8.8.1",
-    "@microsoft/sp-adaptive-card-extension-base": "1.20.0",
-    "@microsoft/sp-core-library": "1.20.0",
-    "@microsoft/sp-lodash-subset": "1.20.0",
-    "@microsoft/sp-office-ui-fabric-core": "1.20.0",
-    "@microsoft/sp-property-pane": "1.20.0",
-    "@microsoft/sp-webpart-base": "1.20.0",
+    "@microsoft/sp-adaptive-card-extension-base": "1.23.2",
+    "@microsoft/sp-core-library": "1.23.2",
+    "@microsoft/sp-lodash-subset": "1.23.2",
+    "@microsoft/sp-office-ui-fabric-core": "1.23.2",
+    "@microsoft/sp-property-pane": "1.23.2",
+    "@microsoft/sp-webpart-base": "1.23.2",
     "@pnp/sp": "^3.18.0",
     "dayjs": "^1.11.7",
     "react": "16.13.1",
@@ -30,20 +35,27 @@
     "tslib": "2.3.1"
   },
   "devDependencies": {
-    "@microsoft/eslint-config-spfx": "1.20.2",
-    "@microsoft/eslint-plugin-spfx": "1.20.2",
-    "@microsoft/rush-stack-compiler-4.7": "0.1.0",
-    "@microsoft/sp-build-web": "1.20.2",
-    "@microsoft/sp-module-interfaces": "1.20.2",
-    "@rushstack/eslint-config": "4.0.1",
+    "@microsoft/eslint-config-spfx": "1.23.2",
+    "@microsoft/eslint-plugin-spfx": "1.23.2",
+    "@microsoft/sp-module-interfaces": "1.23.2",
+    "@microsoft/spfx-heft-plugins": "1.23.2",
+    "@microsoft/spfx-web-build-rig": "1.23.2",
+    "@rushstack/heft": "1.2.17",
+    "@types/heft-jest": "1.0.2",
+    "@types/jest": "30.0.0",
     "@types/react": "16.9.51",
     "@types/react-dom": "16.9.8",
     "@types/webpack-env": "1.15.2",
-    "ajv": "6.12.5",
-    "eslint": "8.57.0",
-    "eslint-plugin-react-hooks": "4.3.0",
-    "gulp": "~4.0.2",
-    "gulp-sequence": "^1.0.0",
-    "typescript": "4.7.4"
+    "@typescript-eslint/parser": "8.46.2",
+    "css-loader": "7.1.2",
+    "eslint": "9.37.0",
+    "eslint-plugin-react-hooks": "5.2.0",
+    "typescript": "5.8.3"
+  },
+  "overrides": {
+    "@rushstack/heft": "1.2.17"
+  },
+  "resolutions": {
+    "@types/react": "17.0.45"
   }
 }

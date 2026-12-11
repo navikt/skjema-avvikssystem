@@ -32,7 +32,7 @@ const ValidationPage: React.FC<IValidationPageProps> = ({ currentPageNumber, pre
                 setPagenumber(newPageNumber)
             } else toFormSelection();
         } else {
-            runValidation();
+            void runValidation();
         }
     }, []);
 

@@ -1,4 +1,4 @@
-@import '~@fluentui/react/dist/sass/References.scss';
+@import 'pkg:@fluentui/react/dist/sass/References.scss';
 
 .spinner {
     display: flex;
@@ -14,6 +14,7 @@
 
         h2 {
             @include ms-font-xl;
+            white-space: pre-line;
         }
 
     }

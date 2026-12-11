@@ -34,3 +34,9 @@ obj
 
 units
 .heft
+
+# Heft output
+lib-dts
+lib-commonjs
+lib-esm
+jest-output

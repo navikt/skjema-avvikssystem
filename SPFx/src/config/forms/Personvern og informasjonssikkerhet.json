@@ -250,7 +250,7 @@
         },
         {
             "key": 3,
-            "title": "Har personopplysninger blitt utilsiktet eller ulovlig:",
+            "title": "Har personopplysninger blitt utilsiktet eller ulovlig:\n• Slettet\n• Tapt\n• Endret\n• Delt (herunder ulovlig tilgang til personopplysninger)?",
             "type": "Input",
             "fields": [
                 {
@@ -261,8 +261,7 @@
                         "Ja",
                         "Nei"
                     ],
-                    "required": "true",
-                    "description": "• slettet\n• tapt\n• endret\n• delt (herunder ulovlig tilgang til personopplysninger)?"
+                    "required": "true"
                 }
             ],
             "messages": [
