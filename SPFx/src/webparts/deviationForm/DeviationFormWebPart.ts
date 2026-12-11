@@ -142,7 +142,7 @@ export default class DeviationFormWebPart extends BaseClientSideWebPart<IDeviati
           break;
       }
     }
-    const agreements = await this.spClient.web.lists.getByTitle('Databehandleravtaler').select('Title,Kommunenavn,Organisasjonsnummer,Kontaktsenter').items();
+    const agreements = await this.spClient.web.lists.getByTitle('Databehandleravtaler').items.select('Title', 'Kommunenavn', 'Organisasjonsnummer', 'Kontaktsenter').getAll();
     const userUnitAgreement = agreements.filter(agreement => agreement.Title === this.unitNumber);
 
     this.unitDataAgreement = false;
